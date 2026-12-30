@@ -1,0 +1,29 @@
+{
+  "name": "crypto-exchange",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "description": "Crypto Exchange｜加密貨幣現貨交易所 Monorepo（Vue 3 + .NET 10 DDD + PostgreSQL + Docker）",
+  "scripts": {
+    "prepare": "git config core.hooksPath .husky",
+    "verify": "node scripts/verify-all.mjs",
+    "verify:frontend": "node scripts/verify-all.mjs --frontend-only",
+    "verify:backend": "node scripts/verify-all.mjs --backend-only",
+    "verify:i18n": "node scripts/verify-i18n-sync.mjs",
+    "verify:guardrails": "node scripts/verify-guardrails.mjs",
+    "verify:commit": "node scripts/verify-commit-msg.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:frontend:mock": "npm --prefix frontend run dev:mock",
+    "dev:frontend:preview": "npm --prefix frontend run dev:preview",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:frontend:preview": "npm --prefix frontend run build:preview",
+    "lint:frontend": "npm --prefix frontend run lint",
+    "type-check:frontend": "npm --prefix frontend run type-check",
+    "test:frontend:unit": "npm --prefix frontend run test:unit",
+    "test:frontend:e2e": "npm --prefix frontend run test:e2e",
+    "test:backend": "dotnet test backend/CryptoExchange.sln",
+    "build:backend": "dotnet build backend/CryptoExchange.sln"
+  }
+}
