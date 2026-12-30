@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    background-color: #04070e;
+    background-image: radial-gradient(
+      ellipse 85% 45% at 50% -12%,
+      rgba(37, 94, 184, 0.14),
+      transparent 72%
+    );
+    background-attachment: fixed;
+    color: #f1f5f9;
+    font-family: Inter, 'Noto Sans TC', system-ui, sans-serif;
+  }
+
+  /* 皇家深藍極細捲軸 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #04070e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1d3a72;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e5bb3;
+  }
+}
+
+@layer utilities {
+  .numeric {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tech-panel {
+    @apply rounded-lg border border-line bg-surface-card/95;
+  }
+
+  .tech-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(29, 58, 114, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 58, 114, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .price-flash-up {
+    animation: vertexFlashUp 0.55s ease-out;
+  }
+
+  .price-flash-down {
+    animation: vertexFlashDown 0.55s ease-out;
+  }
+}
+
+@keyframes vertexFlashUp {
+  0% {
+    background-color: rgba(47, 138, 97, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes vertexFlashDown {
+  0% {
+    background-color: rgba(191, 75, 73, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
